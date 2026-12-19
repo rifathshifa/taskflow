@@ -1,39 +1,50 @@
 import { Category, Priority } from '@/types/task';
 
 export const Palette = {
-  // Midnight & Mint core palette
-  midnight: '#101C2C',
-  navy: '#1E3548',
-  navyElevated: '#264157',
-  navyBorder: '#2C4961',
-  teal: '#5C9E91',
-  tealTint: '#1A383E',
-  mint: '#A8D5C6',
-  softWhite: '#F0F5EF',
+  // 45% Vanilla Cream
+  vanillaCream: '#FFF8EB',
+  vanillaCard: '#FFFDF7',
+  vanillaElevated: '#F7EEDB',
+  ink: '#261820',
+  mutedPlum: '#6E5663',
 
-  // Light mode complementary palette
-  lightSurface: '#FFFFFF',
-  lightElevated: '#E5EFE9',
-  lightMintBg: '#D8EEE6',
-  lightDeepTeal: '#3B786C',
-  lightMutedText: '#496370',
-  lightBorder: '#D4E1D9',
+  // 45% Hot Pink
+  hotPink: '#E83E8C',
+  hotPinkSoft: '#FCDCEB',
+  hotPinkMid: '#F9CBE0',
+  hotPinkBorder: '#F2B5D1',
+
+  // 10% Emerald Green
+  emerald: '#0F8B5F',
+  emeraldSoft: '#DFF2EA',
+  emeraldMuted: '#5FB895',
+
+  // Dark Mode (Deep Plum & Hot Pink + Emerald)
+  darkBg: '#1B1116',
+  darkSurface: '#261820',
+  darkElevated: '#3A1F2D',
+  darkBorder: '#4F2B3D',
+  darkPink: '#FF5CA6',
+  darkPinkSoft: '#422031',
+  darkEmerald: '#1FA876',
+  darkText: '#FFF8EB',
+  darkTextMuted: '#DEC2CE',
 
   // Semantic accents
-  highPriority: '#E57A6B',
-  highPriorityBgDark: '#3A232B',
-  highPriorityBgLight: '#FBEAE7',
+  highPriority: '#E83E8C',
+  highPriorityBgLight: '#FCDCEB',
+  highPriorityBgDark: '#422031',
 
-  mediumPriority: '#E0B25C',
-  mediumPriorityBgDark: '#362F24',
-  mediumPriorityBgLight: '#FAF1DF',
+  mediumPriority: '#C9841E',
+  mediumPriorityBgLight: '#FDF0DA',
+  mediumPriorityBgDark: '#3A2B17',
 
-  lowPriority: '#A8D5C6',
-  lowPriorityBgDark: '#193638',
-  lowPriorityBgLight: '#E1F2EC',
+  lowPriority: '#0F8B5F',
+  lowPriorityBgLight: '#DFF2EA',
+  lowPriorityBgDark: '#19362B',
 
-  danger: '#E57368',
-  success: '#5C9E91',
+  danger: '#D63B5A',
+  success: '#0F8B5F',
 } as const;
 
 export interface ThemeColors {
@@ -44,6 +55,8 @@ export interface ThemeColors {
   softSage: string;
   mutedGreen: string;
   deepSage: string;
+  accentPink: string;
+  accentPinkBg: string;
   text: string;
   textMuted: string;
   border: string;
@@ -54,81 +67,88 @@ export interface ThemeColors {
   categoryColors: Record<Category, string>;
 }
 
-export const DarkThemeColors: ThemeColors = {
-  isDark: true,
-  background: Palette.midnight,
-  surface: Palette.navy,
-  surfaceElevated: Palette.navyElevated,
-  softSage: Palette.tealTint,
-  mutedGreen: Palette.mint,
-  deepSage: Palette.teal,
-  text: Palette.softWhite,
-  textMuted: Palette.mint,
-  border: Palette.navyBorder,
-  tabBar: '#152536',
+export const LightThemeColors: ThemeColors = {
+  isDark: false,
+  background: Palette.vanillaCream,
+  surface: Palette.vanillaCard,
+  surfaceElevated: Palette.hotPinkSoft,
+  softSage: Palette.hotPinkSoft,
+  mutedGreen: Palette.emeraldMuted,
+  deepSage: Palette.emerald,
+  accentPink: Palette.hotPink,
+  accentPinkBg: Palette.hotPinkMid,
+  text: Palette.ink,
+  textMuted: Palette.mutedPlum,
+  border: Palette.hotPinkBorder,
+  tabBar: Palette.vanillaCard,
   danger: Palette.danger,
-  success: Palette.teal,
+  success: Palette.emerald,
   priority: {
-    high: { color: Palette.highPriority, bg: Palette.highPriorityBgDark },
-    medium: { color: Palette.mediumPriority, bg: Palette.mediumPriorityBgDark },
-    low: { color: Palette.mint, bg: Palette.lowPriorityBgDark },
+    high: { color: Palette.highPriority, bg: Palette.highPriorityBgLight },
+    medium: { color: Palette.mediumPriority, bg: Palette.mediumPriorityBgLight },
+    low: { color: Palette.lowPriority, bg: Palette.lowPriorityBgLight },
   },
   categoryColors: {
-    Work: '#5C9E91',
-    Personal: '#A8D5C6',
-    Health: '#6CC4A1',
-    Study: '#E0B25C',
-    Errands: '#7FB3D5',
+    Work: Palette.emerald,
+    Personal: Palette.hotPink,
+    Health: '#1AA172',
+    Study: '#C9841E',
+    Errands: '#D94E8F',
   },
 };
 
-export const LightThemeColors: ThemeColors = {
-  isDark: false,
-  background: Palette.softWhite,
-  surface: Palette.lightSurface,
-  surfaceElevated: Palette.lightElevated,
-  softSage: Palette.lightMintBg,
-  mutedGreen: Palette.mint,
-  deepSage: Palette.lightDeepTeal,
-  text: Palette.midnight,
-  textMuted: Palette.lightMutedText,
-  border: Palette.lightBorder,
-  tabBar: Palette.lightSurface,
-  danger: '#C94F44',
-  success: Palette.lightDeepTeal,
+export const DarkThemeColors: ThemeColors = {
+  isDark: true,
+  background: Palette.darkBg,
+  surface: Palette.darkSurface,
+  surfaceElevated: Palette.darkElevated,
+  softSage: Palette.darkPinkSoft,
+  mutedGreen: Palette.emeraldMuted,
+  deepSage: Palette.darkEmerald,
+  accentPink: Palette.darkPink,
+  accentPinkBg: Palette.darkPinkSoft,
+  text: Palette.darkText,
+  textMuted: Palette.darkTextMuted,
+  border: Palette.darkBorder,
+  tabBar: Palette.darkSurface,
+  danger: '#FF6B88',
+  success: Palette.darkEmerald,
   priority: {
-    high: { color: '#C94F44', bg: Palette.highPriorityBgLight },
-    medium: { color: '#B68124', bg: Palette.mediumPriorityBgLight },
-    low: { color: Palette.lightDeepTeal, bg: Palette.lowPriorityBgLight },
+    high: { color: Palette.darkPink, bg: Palette.highPriorityBgDark },
+    medium: { color: '#E3A442', bg: Palette.mediumPriorityBgDark },
+    low: { color: Palette.darkEmerald, bg: Palette.lowPriorityBgDark },
   },
   categoryColors: {
-    Work: '#3B786C',
-    Personal: '#5C9E91',
-    Health: '#49987B',
-    Study: '#B68124',
-    Errands: '#4A7C9B',
+    Work: Palette.darkEmerald,
+    Personal: Palette.darkPink,
+    Health: '#3DC492',
+    Study: '#E3A442',
+    Errands: '#FF7EB6',
   },
 };
 
 export const Spacing = {
   xs: 4,
   sm: 8,
-  md: 14,
+  md: 16,
   lg: 20,
   xl: 28,
 } as const;
 
 export const Radius = {
   sm: 10,
-  md: 16,
-  lg: 22,
+  md: 14,
+  lg: 18,
   pill: 999,
 } as const;
 
-export const CardShadow = {
-  shadowColor: '#070E17',
-  shadowOffset: { width: 0, height: 6 },
-  shadowOpacity: 0.2,
-  shadowRadius: 14,
-  elevation: 4,
+export const Fonts = {
+  displaySemiBold: 'PlayfairDisplay_600SemiBold',
+  displayBold: 'PlayfairDisplay_700Bold',
+  sansRegular: 'PlusJakartaSans_400Regular',
+  sansMedium: 'PlusJakartaSans_500Medium',
+  sansSemiBold: 'PlusJakartaSans_600SemiBold',
+  sansBold: 'PlusJakartaSans_700Bold',
 } as const;
+
+export const CardShadow = {} as const;

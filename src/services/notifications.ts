@@ -32,7 +32,7 @@ export async function ensureNotificationPermissions(): Promise<boolean> {
         name: 'Task Reminders',
         importance: 4, // AndroidImportance.HIGH
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#5C9E91',
+        lightColor: '#0F8B5F',
         sound: 'default',
       });
     }

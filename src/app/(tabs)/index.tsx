@@ -11,15 +11,13 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedCard } from '@/components/AnimatedCard';
 import { ChipOption, ChipSelector } from '@/components/ChipSelector';
-import { EmptyState } from '@/components/EmptyState';
 import { ProgressBar } from '@/components/ProgressBar';
 import { TaskCard } from '@/components/TaskCard';
-import { CardShadow, Radius, Spacing } from '@/constants/theme';
+import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTasks } from '@/context/TaskContext';
 import { FilterOption, Priority, SortOption, Task } from '@/types/task';
-import { formatFullDate, getGreeting, getTodayString } from '@/utils/date';
+import { getGreeting, getTodayString } from '@/utils/date';
 
 const FILTER_OPTIONS: ChipOption<FilterOption>[] = [
   { value: 'all', label: 'All' },
@@ -41,6 +39,14 @@ const PRIORITY_RANK: Record<Priority, number> = {
   medium: 1,
   low: 2,
 };
+
+function formatShortHeaderDate(): string {
+  return new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'short',
+    day: 'numeric',
+  });
+}
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -115,83 +121,93 @@ export default function HomeScreen() {
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.headerText}>
-            <Text style={[styles.greeting, { color: theme.text }]}>
+            <Text style={[styles.greeting, { color: theme.accentPink }]}>
               {getGreeting()}
             </Text>
             <Text style={[styles.dateSub, { color: theme.textMuted }]}>
-              {formatFullDate(today)}
+              {formatShortHeaderDate()}
             </Text>
           </View>
 
           <Pressable
             onPress={() => router.push('/(tabs)/add')}
-            style={[styles.quickAddBtn, { backgroundColor: theme.deepSage }]}>
-            <Ionicons name="add" size={20} color="#F0F5EF" />
+            style={({ pressed }) => [
+              styles.quickAddBtn,
+              { backgroundColor: theme.deepSage, opacity: pressed ? 0.85 : 1 },
+            ]}>
+            <Ionicons name="add" size={18} color="#FFFFFF" />
             <Text style={styles.quickAddText}>New</Text>
           </Pressable>
         </View>
 
-        {/* Daily Progress Summary Card */}
-        <AnimatedCard variant="sage" style={styles.progressCard}>
-          <View style={styles.progressHeader}>
-            <View>
-              <Text style={[styles.progressEyebrow, { color: theme.deepSage }]}>
-                TODAY&apos;S FLOW
-              </Text>
-              <Text style={[styles.progressTitle, { color: theme.text }]}>
-                {todayStats.total === 0
-                  ? 'No tasks scheduled today'
-                  : `${todayStats.completed} of ${todayStats.total} completed`}
+        {/* Slim Progress Header */}
+        {todayStats.total === 0 ? (
+          <View
+            style={[
+              styles.compactFlowBar,
+              { backgroundColor: theme.surfaceElevated, borderColor: theme.border },
+            ]}>
+            <View style={styles.compactFlowLeft}>
+              <Ionicons name="leaf-outline" size={16} color={theme.deepSage} />
+              <Text style={[styles.compactFlowText, { color: theme.text }]}>
+                Today&apos;s Flow · No tasks scheduled
               </Text>
             </View>
-            <View
-              style={[
-                styles.percentBadge,
-                { backgroundColor: theme.surface },
-              ]}>
-              <Text style={[styles.percentText, { color: theme.deepSage }]}>
+            <Text style={[styles.compactFlowPct, { color: theme.accentPink }]}>0%</Text>
+          </View>
+        ) : (
+          <View
+            style={[
+              styles.progressCard,
+              { backgroundColor: theme.surfaceElevated, borderColor: theme.border },
+            ]}>
+            <View style={styles.progressHeader}>
+              <Text style={[styles.progressTitle, { color: theme.accentPink }]}>
+                Today&apos;s Flow
+              </Text>
+              <Text style={[styles.percentText, { color: theme.accentPink }]}>
                 {todayStats.percentage}%
               </Text>
             </View>
-          </View>
 
-          <ProgressBar percentage={todayStats.percentage} height={10} />
+            <ProgressBar percentage={todayStats.percentage} height={6} />
 
-          <View style={styles.statsRow}>
-            <View style={styles.statPill}>
-              <Ionicons name="checkmark-circle" size={16} color={theme.deepSage} />
-              <Text style={[styles.statText, { color: theme.text }]}>
-                {todayStats.completed} Done
+            <View style={styles.statsRow}>
+              <Text style={[styles.statText, { color: theme.textMuted }]}>
+                <Text style={{ color: theme.deepSage, fontWeight: '700' }}>
+                  {todayStats.completed}
+                </Text>{' '}
+                Done
+              </Text>
+              <Text style={[styles.statDivider, { color: theme.border }]}>·</Text>
+              <Text style={[styles.statText, { color: theme.textMuted }]}>
+                <Text style={{ color: theme.text, fontWeight: '700' }}>
+                  {todayStats.pending}
+                </Text>{' '}
+                Pending
               </Text>
             </View>
-            <View style={styles.statPill}>
-              <Ionicons name="ellipse-outline" size={16} color={theme.textMuted} />
-              <Text style={[styles.statText, { color: theme.text }]}>
-                {todayStats.pending} Pending
-              </Text>
-            </View>
           </View>
-        </AnimatedCard>
+        )}
 
         {/* Search & Sort Bar */}
         <View style={styles.searchRow}>
           <View
             style={[
               styles.searchBox,
-              CardShadow,
               { backgroundColor: theme.surface, borderColor: theme.border },
             ]}>
-            <Ionicons name="search-outline" size={18} color={theme.textMuted} />
+            <Ionicons name="search-outline" size={17} color={theme.textMuted} />
             <TextInput
               value={searchQuery}
               onChangeText={setSearchQuery}
-              placeholder="Search tasks, notes, categories..."
+              placeholder="Search tasks..."
               placeholderTextColor={theme.textMuted}
               style={[styles.searchInput, { color: theme.text }]}
             />
             {searchQuery.length > 0 && (
               <Pressable onPress={() => setSearchQuery('')} hitSlop={8}>
-                <Ionicons name="close-circle" size={18} color={theme.textMuted} />
+                <Ionicons name="close-circle" size={17} color={theme.textMuted} />
               </Pressable>
             )}
           </View>
@@ -200,7 +216,6 @@ export default function HomeScreen() {
             onPress={cycleSort}
             style={[
               styles.sortBtn,
-              CardShadow,
               { backgroundColor: theme.surface, borderColor: theme.border },
             ]}>
             <Ionicons name="swap-vertical-outline" size={16} color={theme.deepSage} />
@@ -210,7 +225,7 @@ export default function HomeScreen() {
           </Pressable>
         </View>
 
-        {/* Filter Chips */}
+        {/* Filter Pills */}
         <ChipSelector
           options={FILTER_OPTIONS}
           selected={filter}
@@ -221,24 +236,30 @@ export default function HomeScreen() {
         {/* Today's Tasks */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: theme.text }]}>
+            <Text style={[styles.sectionTitle, { color: theme.accentPink }]}>
               Today&apos;s Tasks
             </Text>
-            <Text style={[styles.sectionCount, { color: theme.textMuted }]}>
+            <Text style={[styles.sectionCount, { color: theme.accentPink }]}>
               {todayTasks.length}
             </Text>
           </View>
 
           {todayTasks.length === 0 ? (
-            <EmptyState
-              icon="leaf-outline"
-              title="Nothing here yet"
-              subtitle={
-                searchQuery || filter !== 'all'
-                  ? 'Try adjusting your search or filter.'
-                  : 'Tap "New" to schedule a task for today.'
-              }
-            />
+            <View
+              style={[
+                styles.unifiedEmpty,
+                { backgroundColor: theme.surface, borderColor: theme.border },
+              ]}>
+              <Ionicons name="checkmark-done-outline" size={20} color={theme.deepSage} />
+              <Text style={[styles.unifiedEmptyTitle, { color: theme.text }]}>
+                No tasks for today
+              </Text>
+              {(searchQuery || filter !== 'all') && (
+                <Text style={[styles.unifiedEmptySub, { color: theme.textMuted }]}>
+                  Try clearing your search or filter.
+                </Text>
+              )}
+            </View>
           ) : (
             <View style={styles.taskList}>
               {todayTasks.map((task, idx) => (
@@ -257,20 +278,18 @@ export default function HomeScreen() {
         {/* Upcoming Tasks */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: theme.text }]}>
+            <Text style={[styles.sectionTitle, { color: theme.accentPink }]}>
               Upcoming Tasks
             </Text>
-            <Text style={[styles.sectionCount, { color: theme.textMuted }]}>
+            <Text style={[styles.sectionCount, { color: theme.accentPink }]}>
               {upcomingTasks.length}
             </Text>
           </View>
 
           {upcomingTasks.length === 0 ? (
-            <EmptyState
-              icon="calendar-clear-outline"
-              title="Clear horizon"
-              subtitle="No upcoming tasks match your current view."
-            />
+            <Text style={[styles.inlineEmptyCaption, { color: theme.textMuted }]}>
+              No upcoming tasks
+            </Text>
           ) : (
             <View style={styles.taskList}>
               {upcomingTasks.map((task, idx) => (
@@ -296,15 +315,16 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    padding: Spacing.lg,
-    paddingBottom: 36,
+    paddingHorizontal: Spacing.md,
+    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.xl,
     gap: Spacing.md,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 4,
+    gap: Spacing.sm,
   },
   headerText: {
     flex: 1,
@@ -312,65 +332,78 @@ const styles = StyleSheet.create({
   },
   greeting: {
     fontSize: 26,
-    fontWeight: '700',
-    letterSpacing: -0.5,
+    fontFamily: Fonts.displayBold,
+    letterSpacing: -0.3,
   },
   dateSub: {
     fontSize: 13.5,
-    fontWeight: '500',
+    fontFamily: Fonts.sansMedium,
   },
   quickAddBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
     paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingVertical: 9,
     borderRadius: Radius.pill,
   },
   quickAddText: {
-    color: '#F0F5EF',
-    fontSize: 14,
-    fontWeight: '700',
+    color: '#FFFFFF',
+    fontSize: 13.5,
+    fontFamily: Fonts.sansBold,
+  },
+  compactFlowBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 12,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+  },
+  compactFlowLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  compactFlowText: {
+    fontSize: 13.5,
+    fontFamily: Fonts.sansSemiBold,
+  },
+  compactFlowPct: {
+    fontSize: 13.5,
+    fontFamily: Fonts.sansBold,
   },
   progressCard: {
-    gap: Spacing.md,
+    padding: Spacing.md,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    gap: 10,
   },
   progressHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  progressEyebrow: {
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 1,
-    marginBottom: 2,
-  },
   progressTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-  },
-  percentBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: Radius.pill,
+    fontSize: 16,
+    fontFamily: Fonts.displaySemiBold,
   },
   percentText: {
     fontSize: 15,
-    fontWeight: '800',
+    fontFamily: Fonts.sansBold,
   },
   statsRow: {
     flexDirection: 'row',
-    gap: Spacing.lg,
-  },
-  statPill: {
-    flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: Spacing.sm,
   },
   statText: {
-    fontSize: 13.5,
-    fontWeight: '600',
+    fontSize: 13,
+    fontFamily: Fonts.sansMedium,
+  },
+  statDivider: {
+    fontSize: 14,
   },
   searchRow: {
     flexDirection: 'row',
@@ -382,14 +415,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.sm,
-    paddingHorizontal: Spacing.md,
-    height: 46,
+    paddingHorizontal: 12,
+    height: 44,
     borderRadius: Radius.md,
     borderWidth: 1,
   },
   searchInput: {
     flex: 1,
     fontSize: 14,
+    fontFamily: Fonts.sansRegular,
     paddingVertical: 0,
   },
   sortBtn: {
@@ -397,17 +431,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 5,
     paddingHorizontal: 12,
-    height: 46,
+    height: 44,
     borderRadius: Radius.md,
     borderWidth: 1,
   },
   sortText: {
     fontSize: 13,
-    fontWeight: '600',
+    fontFamily: Fonts.sansSemiBold,
   },
   section: {
     gap: Spacing.sm,
-    marginTop: 6,
+    marginTop: 4,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -416,15 +450,35 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '700',
-    letterSpacing: -0.3,
+    fontFamily: Fonts.displaySemiBold,
   },
   sectionCount: {
+    fontSize: 13,
+    fontFamily: Fonts.sansSemiBold,
+  },
+  unifiedEmpty: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 14,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+  },
+  unifiedEmptyTitle: {
+    fontSize: 14,
+    fontFamily: Fonts.sansSemiBold,
+  },
+  unifiedEmptySub: {
+    fontSize: 12.5,
+    fontFamily: Fonts.sansRegular,
+  },
+  inlineEmptyCaption: {
     fontSize: 13.5,
-    fontWeight: '700',
+    fontFamily: Fonts.sansRegular,
+    paddingVertical: 4,
   },
   taskList: {
     gap: Spacing.sm,
   },
 });
-

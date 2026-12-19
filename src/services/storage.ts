@@ -10,7 +10,7 @@ const INITIALIZED_KEY = '@taskflow/initialized_v1';
 export const DEFAULT_SETTINGS: AppSettings = {
   notificationsEnabled: true,
   defaultTenMinReminder: true,
-  themeMode: 'dark',
+  themeMode: 'light',
 };
 
 function buildInitialSampleTasks(): Task[] {

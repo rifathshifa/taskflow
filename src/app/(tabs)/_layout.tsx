@@ -1,31 +1,36 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Fonts } from '@/constants/theme';
 import { useTasks } from '@/context/TaskContext';
 
 export default function TabsLayout() {
   const { theme } = useTasks();
+  const insets = useSafeAreaInsets();
+  const bottomPad = Math.max(insets.bottom, 8);
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.deepSage,
+        tabBarActiveTintColor: theme.accentPink,
         tabBarInactiveTintColor: theme.textMuted,
         tabBarStyle: {
           backgroundColor: theme.tabBar,
           borderTopColor: theme.border,
           borderTopWidth: 1,
-          height: Platform.OS === 'android' ? 64 : 84,
-          paddingBottom: Platform.OS === 'android' ? 8 : 24,
+          height: 56 + bottomPad,
+          paddingBottom: bottomPad,
           paddingTop: 6,
-          elevation: 8,
+          elevation: 0,
+          shadowOpacity: 0,
         },
         tabBarLabelStyle: {
           fontSize: 11,
-          fontWeight: '600',
+          fontFamily: Fonts.sansSemiBold,
         },
       }}>
       <Tabs.Screen
@@ -33,7 +38,7 @@ export default function TabsLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'home' : 'home-outline'} size={22} color={color as string} />
+            <Ionicons name={focused ? 'home' : 'home-outline'} size={21} color={color as string} />
           ),
         }}
       />
@@ -44,7 +49,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, focused }) => (
             <Ionicons
               name={focused ? 'calendar' : 'calendar-outline'}
-              size={22}
+              size={21}
               color={color as string}
             />
           ),
@@ -53,7 +58,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="add"
         options={{
-          title: 'Add',
+          title: 'New',
           tabBarIcon: ({ focused }) => (
             <View
               style={[
@@ -65,23 +70,10 @@ export default function TabsLayout() {
               ]}>
               <Ionicons
                 name="add"
-                size={24}
-                color={focused ? '#F0F5EF' : theme.deepSage}
+                size={22}
+                color={focused ? '#FFFFFF' : theme.deepSage}
               />
             </View>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="analytics"
-        options={{
-          title: 'Analytics',
-          tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? 'bar-chart' : 'bar-chart-outline'}
-              size={22}
-              color={color as string}
-            />
           ),
         }}
       />
@@ -92,7 +84,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, focused }) => (
             <Ionicons
               name={focused ? 'settings' : 'settings-outline'}
-              size={22}
+              size={21}
               color={color as string}
             />
           ),
@@ -104,9 +96,9 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   addButton: {
-    width: 40,
-    height: 32,
-    borderRadius: 12,
+    width: 38,
+    height: 30,
+    borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,

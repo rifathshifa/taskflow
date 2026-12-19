@@ -45,8 +45,7 @@ export const PRIORITIES: Priority[] = ['high', 'medium', 'low'];
 
 export const REMINDER_OPTIONS: { value: ReminderOption; label: string }[] = [
   { value: 'none', label: 'No reminder' },
-  { value: 'at_time', label: 'At task time' },
   { value: '10_min_before', label: '10 min before' },
-  { value: '30_min_before', label: '30 min before' },
+  { value: 'at_time', label: 'At time' },
 ];
 

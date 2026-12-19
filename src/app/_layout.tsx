@@ -1,3 +1,14 @@
+import {
+  PlayfairDisplay_600SemiBold,
+  PlayfairDisplay_700Bold,
+} from '@expo-google-fonts/playfair-display';
+import {
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+} from '@expo-google-fonts/plus-jakarta-sans';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -9,14 +20,18 @@ import { TaskProvider, useTasks } from '@/context/TaskContext';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-function RootNavigator() {
+function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   const { loading, theme } = useTasks();
 
   useEffect(() => {
-    if (!loading) {
+    if (!loading && fontsReady) {
       SplashScreen.hideAsync().catch(() => {});
     }
-  }, [loading]);
+  }, [loading, fontsReady]);
+
+  if (!fontsReady) {
+    return null;
+  }
 
   return (
     <>
@@ -35,11 +50,22 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    PlayfairDisplay_600SemiBold,
+    PlayfairDisplay_700Bold,
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+  });
+
+  const fontsReady = fontsLoaded || Boolean(fontError);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <TaskProvider>
-          <RootNavigator />
+          <RootNavigator fontsReady={fontsReady} />
         </TaskProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

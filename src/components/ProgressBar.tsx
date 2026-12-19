@@ -34,7 +34,7 @@ export function ProgressBar({ percentage, height = 10 }: ProgressBarProps) {
         styles.track,
         {
           height,
-          backgroundColor: theme.isDark ? theme.surfaceElevated : '#CFE3DA',
+          backgroundColor: theme.isDark ? theme.surfaceElevated : '#F5C4DA',
         },
       ]}>
       <Animated.View

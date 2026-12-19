@@ -13,10 +13,9 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedCard } from '@/components/AnimatedCard';
 import { ChipOption, ChipSelector } from '@/components/ChipSelector';
 import { DateTimeField } from '@/components/DateTimeField';
-import { Radius, Spacing } from '@/constants/theme';
+import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTasks } from '@/context/TaskContext';
 import {
   CATEGORIES,
@@ -113,108 +112,117 @@ export default function AddTaskScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled">
-          <View style={styles.header}>
-            <Text style={[styles.title, { color: theme.text }]}>New Task</Text>
-            <Text style={[styles.subtitle, { color: theme.textMuted }]}>
-              Schedule your next focus block or reminder
-            </Text>
+          <Text style={[styles.title, { color: theme.accentPink }]}>New Task</Text>
+
+          {/* Title & Description */}
+          <View style={styles.section}>
+            <Text style={[styles.label, { color: theme.accentPink }]}>Title</Text>
+            <TextInput
+              value={title}
+              onChangeText={setTitle}
+              placeholder="e.g., Prepare sprint presentation"
+              placeholderTextColor={theme.textMuted}
+              style={[
+                styles.input,
+                {
+                  backgroundColor: theme.surface,
+                  borderColor: theme.border,
+                  color: theme.text,
+                },
+              ]}
+            />
           </View>
 
-          <AnimatedCard style={styles.formCard}>
-            <View style={styles.fieldGroup}>
-              <Text style={[styles.label, { color: theme.text }]}>Title</Text>
-              <TextInput
-                value={title}
-                onChangeText={setTitle}
-                placeholder="e.g., Prepare sprint presentation"
-                placeholderTextColor={theme.textMuted}
-                style={[
-                  styles.input,
-                  {
-                    backgroundColor: theme.background,
-                    borderColor: theme.border,
-                    color: theme.text,
-                  },
-                ]}
-              />
-            </View>
+          <View style={styles.section}>
+            <Text style={[styles.label, { color: theme.accentPink }]}>
+              Description (optional)
+            </Text>
+            <TextInput
+              value={description}
+              onChangeText={setDescription}
+              placeholder="Add notes..."
+              placeholderTextColor={theme.textMuted}
+              multiline
+              numberOfLines={3}
+              textAlignVertical="top"
+              style={[
+                styles.input,
+                styles.textArea,
+                {
+                  backgroundColor: theme.surface,
+                  borderColor: theme.border,
+                  color: theme.text,
+                },
+              ]}
+            />
+          </View>
 
-            <View style={styles.fieldGroup}>
-              <Text style={[styles.label, { color: theme.text }]}>
-                Description (optional)
+          <View style={[styles.divider, { backgroundColor: theme.border }]} />
+
+          {/* Date & Time */}
+          <View style={styles.section}>
+            <Text style={[styles.label, { color: theme.accentPink }]}>Schedule</Text>
+            <DateTimeField
+              date={date}
+              time={time}
+              onChangeDate={setDate}
+              onChangeTime={setTime}
+            />
+          </View>
+
+          <View style={[styles.divider, { backgroundColor: theme.border }]} />
+
+          {/* Priority */}
+          <View style={styles.section}>
+            <Text style={[styles.label, { color: theme.accentPink }]}>Priority</Text>
+            <ChipSelector
+              options={PRIORITY_OPTIONS}
+              selected={priority}
+              onSelect={setPriority}
+            />
+          </View>
+
+          {/* Category */}
+          <View style={styles.section}>
+            <Text style={[styles.label, { color: theme.accentPink }]}>Category</Text>
+            <ChipSelector
+              options={CATEGORY_OPTIONS}
+              selected={category}
+              onSelect={setCategory}
+            />
+          </View>
+
+          <View style={[styles.divider, { backgroundColor: theme.border }]} />
+
+          {/* Reminder */}
+          <View style={styles.section}>
+            <View style={styles.labelRow}>
+              <Ionicons
+                name="notifications-outline"
+                size={16}
+                color={theme.deepSage}
+              />
+              <Text style={[styles.label, { color: theme.accentPink }]}>Reminder</Text>
+            </View>
+            <ChipSelector
+              options={REMINDER_OPTIONS}
+              selected={reminder}
+              onSelect={setReminder}
+            />
+            {!settings.notificationsEnabled && reminder !== 'none' && (
+              <Text style={[styles.hint, { color: theme.danger }]}>
+                Notifications are disabled in Settings.
               </Text>
-              <TextInput
-                value={description}
-                onChangeText={setDescription}
-                placeholder="Add notes, links, or checklist items..."
-                placeholderTextColor={theme.textMuted}
-                multiline
-                numberOfLines={3}
-                textAlignVertical="top"
-                style={[
-                  styles.input,
-                  styles.textArea,
-                  {
-                    backgroundColor: theme.background,
-                    borderColor: theme.border,
-                    color: theme.text,
-                  },
-                ]}
-              />
-            </View>
+            )}
+          </View>
+        </ScrollView>
 
-            <View style={styles.fieldGroup}>
-              <Text style={[styles.label, { color: theme.text }]}>Schedule</Text>
-              <DateTimeField
-                date={date}
-                time={time}
-                onChangeDate={setDate}
-                onChangeTime={setTime}
-              />
-            </View>
-          </AnimatedCard>
-
-          <AnimatedCard delay={60} style={styles.formCard}>
-            <View style={styles.fieldGroup}>
-              <Text style={[styles.label, { color: theme.text }]}>Priority</Text>
-              <ChipSelector
-                options={PRIORITY_OPTIONS}
-                selected={priority}
-                onSelect={setPriority}
-              />
-            </View>
-
-            <View style={styles.fieldGroup}>
-              <Text style={[styles.label, { color: theme.text }]}>Category</Text>
-              <ChipSelector
-                options={CATEGORY_OPTIONS}
-                selected={category}
-                onSelect={setCategory}
-              />
-            </View>
-
-            <View style={styles.fieldGroup}>
-              <View style={styles.labelRow}>
-                <Ionicons
-                  name="notifications-outline"
-                  size={16}
-                  color={theme.deepSage}
-                />
-                <Text style={[styles.label, { color: theme.text }]}>Reminder</Text>
-              </View>
-              <ChipSelector
-                options={REMINDER_OPTIONS}
-                selected={reminder}
-                onSelect={setReminder}
-              />
-              {!settings.notificationsEnabled && reminder !== 'none' && (
-                <Text style={[styles.hint, { color: theme.danger }]}>
-                  Notifications are disabled in Settings. Enable them to receive alerts.
-                </Text>
-              )}
-            </View>
-          </AnimatedCard>
-
+        {/* Pinned Bottom Save Button */}
+        <View
+          style={[
+            styles.footer,
+            { backgroundColor: theme.background, borderTopColor: theme.border },
+          ]}>
           <Pressable
             onPress={handleSave}
             disabled={saving}
@@ -225,12 +233,11 @@ export default function AddTaskScreen() {
                 opacity: saving || pressed ? 0.85 : 1,
               },
             ]}>
-            <Ionicons name="checkmark-circle-outline" size={20} color="#F0F5EF" />
             <Text style={styles.saveBtnText}>
-              {saving ? 'Scheduling...' : 'Create Task'}
+              {saving ? 'Saving...' : 'Save Task'}
             </Text>
           </Pressable>
-        </ScrollView>
+        </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -241,28 +248,22 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    padding: Spacing.lg,
-    paddingBottom: 40,
+    paddingHorizontal: Spacing.md,
+    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.lg,
     gap: Spacing.md,
-  },
-  header: {
-    gap: 2,
-    marginBottom: 4,
   },
   title: {
     fontSize: 26,
-    fontWeight: '700',
-    letterSpacing: -0.5,
+    fontFamily: Fonts.displayBold,
+    letterSpacing: -0.3,
+    marginBottom: 4,
   },
-  subtitle: {
-    fontSize: 13.5,
-    fontWeight: '500',
-  },
-  formCard: {
-    gap: Spacing.md,
-  },
-  fieldGroup: {
+  section: {
     gap: Spacing.sm,
+  },
+  divider: {
+    height: 1,
   },
   labelRow: {
     flexDirection: 'row',
@@ -270,35 +271,38 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   label: {
-    fontSize: 13.5,
-    fontWeight: '700',
+    fontSize: 14,
+    fontFamily: Fonts.sansSemiBold,
   },
   input: {
     borderWidth: 1,
     borderRadius: Radius.md,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: 12,
-    fontSize: 15,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    fontSize: 14,
+    fontFamily: Fonts.sansRegular,
   },
   textArea: {
-    minHeight: 84,
+    minHeight: 80,
   },
   hint: {
     fontSize: 12,
-    fontWeight: '500',
+    fontFamily: Fonts.sansMedium,
+  },
+  footer: {
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 12,
+    borderTopWidth: 1,
   },
   saveBtn: {
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.sm,
-    paddingVertical: 16,
+    paddingVertical: 14,
     borderRadius: Radius.pill,
-    marginTop: Spacing.xs,
   },
   saveBtnText: {
-    color: '#F0F5EF',
-    fontSize: 16,
-    fontWeight: '700',
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontFamily: Fonts.sansBold,
   },
 });

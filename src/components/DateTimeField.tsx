@@ -3,7 +3,7 @@ import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/dat
 import React, { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Radius, Spacing } from '@/constants/theme';
+import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTasks } from '@/context/TaskContext';
 import {
   formatDisplayDate,
@@ -185,13 +185,13 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 11,
-    fontWeight: '600',
+    fontFamily: Fonts.sansSemiBold,
     textTransform: 'uppercase',
     letterSpacing: 0.4,
   },
   value: {
     fontSize: 14,
-    fontWeight: '600',
+    fontFamily: Fonts.sansSemiBold,
     marginTop: 1,
   },
   webInput: {
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   doneText: {
-    color: '#F0F5EF',
+    color: '#FFF9F0',
     fontWeight: '600',
     fontSize: 13,
   },

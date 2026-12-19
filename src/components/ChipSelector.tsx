@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Radius, Spacing } from '@/constants/theme';
+import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTasks } from '@/context/TaskContext';
 
 export interface ChipOption<T extends string> {
@@ -33,14 +33,14 @@ export function ChipSelector<T extends string>({
         style={[
           styles.chip,
           {
-            backgroundColor: isSelected ? theme.deepSage : theme.surface,
-            borderColor: isSelected ? theme.deepSage : theme.border,
+            backgroundColor: isSelected ? theme.accentPink : theme.surface,
+            borderColor: isSelected ? theme.accentPink : theme.border,
           },
         ]}>
         <Text
           style={[
             styles.chipText,
-            { color: isSelected ? '#F0F5EF' : theme.textMuted },
+            { color: isSelected ? '#FFFFFF' : theme.textMuted },
           ]}>
           {opt.label}
         </Text>
@@ -67,6 +67,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: Spacing.sm,
     paddingVertical: 2,
+    paddingRight: Spacing.md,
   },
   wrapRow: {
     flexDirection: 'row',
@@ -75,13 +76,13 @@ const styles = StyleSheet.create({
   },
   chip: {
     paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingVertical: 7,
     borderRadius: Radius.pill,
     borderWidth: 1,
   },
   chipText: {
     fontSize: 13,
-    fontWeight: '600',
+    fontFamily: Fonts.sansSemiBold,
   },
 });
 

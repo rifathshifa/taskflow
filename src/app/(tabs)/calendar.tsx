@@ -4,10 +4,8 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedCard } from '@/components/AnimatedCard';
-import { EmptyState } from '@/components/EmptyState';
 import { TaskCard } from '@/components/TaskCard';
-import { Radius, Spacing } from '@/constants/theme';
+import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTasks } from '@/context/TaskContext';
 import { formatFullDate, getMonthDaysGrid, getTodayString } from '@/utils/date';
 
@@ -88,24 +86,31 @@ export default function CalendarScreen() {
         showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
-          <Text style={[styles.title, { color: theme.text }]}>Calendar</Text>
+          <Text style={[styles.title, { color: theme.accentPink }]}>Calendar</Text>
           <Pressable
             onPress={jumpToday}
-            style={[styles.todayBtn, { backgroundColor: theme.softSage }]}>
-            <Text style={[styles.todayBtnText, { color: theme.deepSage }]}>
+            style={[
+              styles.todayBtn,
+              { backgroundColor: theme.softSage, borderColor: theme.border },
+            ]}>
+            <Text style={[styles.todayBtnText, { color: theme.accentPink }]}>
               Today
             </Text>
           </Pressable>
         </View>
 
-        {/* Month Card */}
-        <AnimatedCard style={styles.calendarCard}>
+        {/* Flat Monthly Calendar Grid */}
+        <View
+          style={[
+            styles.calendarCard,
+            { backgroundColor: theme.surface, borderColor: theme.border },
+          ]}>
           <View style={styles.monthBar}>
             <Pressable
               onPress={goPrevMonth}
               hitSlop={10}
-              style={[styles.navBtn, { backgroundColor: theme.surfaceElevated }]}>
-              <Ionicons name="chevron-back" size={18} color={theme.text} />
+              style={[styles.navBtn, { borderColor: theme.border }]}>
+              <Ionicons name="chevron-back" size={17} color={theme.text} />
             </Pressable>
             <Text style={[styles.monthTitle, { color: theme.text }]}>
               {monthLabel}
@@ -113,12 +118,11 @@ export default function CalendarScreen() {
             <Pressable
               onPress={goNextMonth}
               hitSlop={10}
-              style={[styles.navBtn, { backgroundColor: theme.surfaceElevated }]}>
-              <Ionicons name="chevron-forward" size={18} color={theme.text} />
+              style={[styles.navBtn, { borderColor: theme.border }]}>
+              <Ionicons name="chevron-forward" size={17} color={theme.text} />
             </Pressable>
           </View>
 
-          {/* Weekday Headers */}
           <View style={styles.weekRow}>
             {WEEKDAYS.map((day) => (
               <Text
@@ -129,7 +133,6 @@ export default function CalendarScreen() {
             ))}
           </View>
 
-          {/* Days Grid */}
           <View style={styles.grid}>
             {grid.map((dateStr, idx) => {
               if (!dateStr) {
@@ -149,7 +152,7 @@ export default function CalendarScreen() {
                   style={[
                     styles.dayCell,
                     isSelected && {
-                      backgroundColor: theme.deepSage,
+                      backgroundColor: theme.accentPink,
                       borderRadius: Radius.sm,
                     },
                     !isSelected &&
@@ -163,9 +166,9 @@ export default function CalendarScreen() {
                       styles.dayText,
                       {
                         color: isSelected
-                          ? '#F0F5EF'
+                          ? '#FFFFFF'
                           : isToday
-                            ? theme.deepSage
+                            ? theme.accentPink
                             : theme.text,
                         fontWeight: isSelected || isToday ? '700' : '500',
                       },
@@ -178,10 +181,10 @@ export default function CalendarScreen() {
                         styles.dot,
                         {
                           backgroundColor: isSelected
-                            ? '#F0F5EF'
+                            ? '#FFFFFF'
                             : hasPending
                               ? theme.deepSage
-                              : theme.mutedGreen,
+                              : theme.accentPink,
                         },
                       ]}
                     />
@@ -190,39 +193,40 @@ export default function CalendarScreen() {
               );
             })}
           </View>
-        </AnimatedCard>
+        </View>
 
-        {/* Selected Date Tasks */}
+        {/* Selected Date Header */}
         <View style={styles.selectedHeader}>
-          <View style={{ flex: 1 }}>
-            <Text style={[styles.selectedTitle, { color: theme.text }]}>
-              {formatFullDate(selectedDate)}
-            </Text>
-            <Text style={[styles.selectedSub, { color: theme.textMuted }]}>
-              {selectedDayTasks.length}{' '}
-              {selectedDayTasks.length === 1 ? 'task' : 'tasks'} scheduled
-            </Text>
-          </View>
-
-          <Pressable
-            onPress={() =>
-              router.push({
-                pathname: '/(tabs)/add',
-                params: { date: selectedDate },
-              })
-            }
-            style={[styles.addForDayBtn, { backgroundColor: theme.deepSage }]}>
-            <Ionicons name="add" size={18} color="#F0F5EF" />
-            <Text style={styles.addForDayText}>Add</Text>
-          </Pressable>
+          <Text style={[styles.selectedTitle, { color: theme.accentPink }]}>
+            {formatFullDate(selectedDate)}
+          </Text>
+          <Text style={[styles.selectedCount, { color: theme.textMuted }]}>
+            {selectedDayTasks.length} {selectedDayTasks.length === 1 ? 'task' : 'tasks'}
+          </Text>
         </View>
 
         {selectedDayTasks.length === 0 ? (
-          <EmptyState
-            icon="calendar-outline"
-            title="No tasks on this day"
-            subtitle="Tap Add to schedule something for this date."
-          />
+          <View
+            style={[
+              styles.emptyRow,
+              { backgroundColor: theme.surface, borderColor: theme.border },
+            ]}>
+            <Text style={[styles.emptyRowText, { color: theme.textMuted }]}>
+              No tasks scheduled
+            </Text>
+            <Pressable
+              onPress={() =>
+                router.push({
+                  pathname: '/(tabs)/add',
+                  params: { date: selectedDate },
+                })
+              }
+              hitSlop={8}>
+              <Text style={[styles.inlineAddText, { color: theme.deepSage }]}>
+                + Add
+              </Text>
+            </Pressable>
+          </View>
         ) : (
           <View style={styles.taskList}>
             {selectedDayTasks.map((task, idx) => (
@@ -246,8 +250,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    padding: Spacing.lg,
-    paddingBottom: 36,
+    paddingHorizontal: Spacing.md,
+    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.xl,
     gap: Spacing.md,
   },
   header: {
@@ -257,45 +262,52 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 26,
-    fontWeight: '700',
-    letterSpacing: -0.5,
+    fontFamily: Fonts.displayBold,
+    letterSpacing: -0.3,
   },
   todayBtn: {
     paddingHorizontal: 14,
-    paddingVertical: 7,
+    paddingVertical: 6,
     borderRadius: Radius.pill,
+    borderWidth: 1,
   },
   todayBtnText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: Fonts.sansSemiBold,
   },
   calendarCard: {
-    gap: Spacing.md,
+    padding: Spacing.md,
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+    gap: Spacing.sm,
   },
   monthBar: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    marginBottom: 4,
   },
   navBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
   monthTitle: {
     fontSize: 17,
-    fontWeight: '700',
+    fontFamily: Fonts.displaySemiBold,
   },
   weekRow: {
     flexDirection: 'row',
+    marginBottom: 2,
   },
   weekdayLabel: {
     width: '14.285%',
     textAlign: 'center',
     fontSize: 12,
-    fontWeight: '600',
+    fontFamily: Fonts.sansSemiBold,
   },
   grid: {
     flexDirection: 'row',
@@ -303,13 +315,14 @@ const styles = StyleSheet.create({
   },
   dayCell: {
     width: '14.285%',
-    height: 44,
+    height: 42,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 3,
   },
   dayText: {
     fontSize: 14,
+    fontFamily: Fonts.sansMedium,
   },
   dot: {
     width: 5,
@@ -321,31 +334,33 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginTop: 4,
-    gap: Spacing.sm,
   },
   selectedTitle: {
-    fontSize: 16.5,
-    fontWeight: '700',
+    fontSize: 17,
+    fontFamily: Fonts.displaySemiBold,
   },
-  selectedSub: {
-    fontSize: 12.5,
-    fontWeight: '500',
+  selectedCount: {
+    fontSize: 13,
+    fontFamily: Fonts.sansMedium,
   },
-  addForDayBtn: {
+  emptyRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: Radius.pill,
+    justifyContent: 'space-between',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 14,
+    borderRadius: Radius.md,
+    borderWidth: 1,
   },
-  addForDayText: {
-    color: '#F0F5EF',
-    fontSize: 13,
-    fontWeight: '700',
+  emptyRowText: {
+    fontSize: 14,
+    fontFamily: Fonts.sansRegular,
+  },
+  inlineAddText: {
+    fontSize: 14,
+    fontFamily: Fonts.sansBold,
   },
   taskList: {
     gap: Spacing.sm,
   },
 });
-

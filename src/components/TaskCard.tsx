@@ -3,7 +3,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
-import { CardShadow, Radius, Spacing } from '@/constants/theme';
+import { CardShadow, Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTasks } from '@/context/TaskContext';
 import { Task } from '@/types/task';
 import { formatDisplayDate, formatDisplayTime } from '@/utils/date';
@@ -61,7 +61,7 @@ export function TaskCard({
               backgroundColor: task.completed ? theme.deepSage : 'transparent',
             },
           ]}>
-          {task.completed && <Ionicons name="checkmark" size={14} color="#F0F5EF" />}
+          {task.completed && <Ionicons name="checkmark" size={14} color="#FFFFFF" />}
         </Pressable>
 
         <View style={styles.content}>
@@ -153,8 +153,8 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    fontSize: 15.5,
-    fontWeight: '600',
+    fontSize: 14.5,
+    fontFamily: Fonts.sansSemiBold,
     letterSpacing: -0.2,
   },
   priorityBadge: {
@@ -164,10 +164,11 @@ const styles = StyleSheet.create({
   },
   priorityText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontFamily: Fonts.sansBold,
   },
   description: {
     fontSize: 13,
+    fontFamily: Fonts.sansRegular,
     lineHeight: 18,
   },
   metaRow: {
@@ -184,7 +185,7 @@ const styles = StyleSheet.create({
   },
   metaText: {
     fontSize: 12,
-    fontWeight: '500',
+    fontFamily: Fonts.sansMedium,
   },
   dot: {
     width: 7,
@@ -193,6 +194,6 @@ const styles = StyleSheet.create({
   },
   reminderTag: {
     fontSize: 11,
-    fontWeight: '700',
+    fontFamily: Fonts.sansBold,
   },
 });

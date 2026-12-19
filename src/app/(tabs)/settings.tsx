@@ -11,24 +11,21 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AnimatedCard } from '@/components/AnimatedCard';
-import { ChipOption, ChipSelector } from '@/components/ChipSelector';
-import { Radius, Spacing } from '@/constants/theme';
+import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTasks } from '@/context/TaskContext';
 import { sendTestNotification } from '@/services/notifications';
 import { ThemeMode } from '@/types/task';
-import { confirmAction, showAlert } from '@/utils/dialogs';
+import { showAlert } from '@/utils/dialogs';
 
-const THEME_OPTIONS: ChipOption<ThemeMode>[] = [
-  { value: 'dark', label: 'Midnight (Dark)' },
-  { value: 'light', label: 'Soft White (Light)' },
+const THEME_OPTIONS: { value: ThemeMode; label: string }[] = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
   { value: 'system', label: 'System' },
 ];
 
 export default function SettingsScreen() {
-  const { tasks, settings, theme, updateSettings, clearCompletedTasks } = useTasks();
+  const { settings, theme, updateSettings } = useTasks();
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
-
-  const completedCount = tasks.filter((t) => t.completed).length;
 
   const handleTestNotification = async () => {
     if (!settings.notificationsEnabled) {
@@ -45,28 +42,10 @@ export default function SettingsScreen() {
     } else {
       const msg =
         res.reason ??
-        'Please allow notifications for Expo Go / TaskFlow in your device settings.';
+        'Please allow notifications for TaskFlow in your device settings.';
       setStatusMessage(msg);
       showAlert('Notification notice', msg);
     }
-  };
-
-  const handleClearCompleted = () => {
-    if (completedCount === 0) {
-      const msg = 'You have no completed tasks to clear.';
-      setStatusMessage(msg);
-      showAlert('Nothing to clear', msg);
-      return;
-    }
-    confirmAction(
-      'Clear completed tasks?',
-      `This will permanently remove ${completedCount} completed ${completedCount === 1 ? 'task' : 'tasks'}.`,
-      'Clear',
-      async () => {
-        await clearCompletedTasks();
-        setStatusMessage(`Cleared ${completedCount} completed ${completedCount === 1 ? 'task' : 'tasks'}.`);
-      }
-    );
   };
 
   return (
@@ -76,20 +55,15 @@ export default function SettingsScreen() {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <Text style={[styles.title, { color: theme.text }]}>Settings</Text>
-          <Text style={[styles.subtitle, { color: theme.textMuted }]}>
-            Customize reminders and appearance
-          </Text>
-        </View>
+        <Text style={[styles.title, { color: theme.accentPink }]}>Settings</Text>
 
         {!!statusMessage && (
           <View
             style={[
               styles.statusBanner,
-              { backgroundColor: theme.softSage, borderColor: theme.deepSage },
+              { backgroundColor: theme.softSage, borderColor: theme.border },
             ]}>
-            <Ionicons name="information-circle-outline" size={18} color={theme.deepSage} />
+            <Ionicons name="information-circle-outline" size={17} color={theme.deepSage} />
             <Text style={[styles.statusBannerText, { color: theme.text }]}>
               {statusMessage}
             </Text>
@@ -98,12 +72,9 @@ export default function SettingsScreen() {
 
         {/* Notifications */}
         <AnimatedCard style={styles.card}>
-          <View style={styles.sectionLabelRow}>
-            <Ionicons name="notifications-outline" size={18} color={theme.deepSage} />
-            <Text style={[styles.sectionTitle, { color: theme.text }]}>
-              Notifications
-            </Text>
-          </View>
+          <Text style={[styles.sectionTitle, { color: theme.accentPink }]}>
+            Notifications
+          </Text>
 
           <View style={styles.settingRow}>
             <View style={styles.settingText}>
@@ -111,7 +82,7 @@ export default function SettingsScreen() {
                 Task Reminders
               </Text>
               <Text style={[styles.settingDesc, { color: theme.textMuted }]}>
-                Schedule local alerts for upcoming tasks
+                Alert me for upcoming scheduled tasks
               </Text>
             </View>
             <Switch
@@ -130,7 +101,7 @@ export default function SettingsScreen() {
                 Default 10-Min Before
               </Text>
               <Text style={[styles.settingDesc, { color: theme.textMuted }]}>
-                Pre-select 10-minute-before reminder on new tasks
+                Pre-select 10-minute reminder on new tasks
               </Text>
             </View>
             <Switch
@@ -141,69 +112,51 @@ export default function SettingsScreen() {
             />
           </View>
 
-          <Pressable
-            onPress={handleTestNotification}
-            style={[
-              styles.actionBtn,
-              { backgroundColor: theme.softSage },
-            ]}>
-            <Ionicons name="paper-plane-outline" size={17} color={theme.deepSage} />
-            <Text style={[styles.actionBtnText, { color: theme.deepSage }]}>
-              Send Test Notification
+          <Pressable onPress={handleTestNotification} hitSlop={8}>
+            <Text style={[styles.subtleLink, { color: theme.deepSage }]}>
+              Send test notification
             </Text>
           </Pressable>
         </AnimatedCard>
 
-        {/* Appearance */}
-        <AnimatedCard delay={60} style={styles.card}>
-          <View style={styles.sectionLabelRow}>
-            <Ionicons name="color-palette-outline" size={18} color={theme.deepSage} />
-            <Text style={[styles.sectionTitle, { color: theme.text }]}>
-              Appearance
-            </Text>
-          </View>
-
-          <Text style={[styles.settingDesc, { color: theme.textMuted }]}>
-            Choose your preferred Midnight &amp; Mint theme mode
+        {/* Appearance: Single-row segmented control */}
+        <AnimatedCard delay={50} style={styles.card}>
+          <Text style={[styles.sectionTitle, { color: theme.accentPink }]}>
+            Appearance
           </Text>
 
-          <ChipSelector
-            options={THEME_OPTIONS}
-            selected={settings.themeMode}
-            onSelect={(mode) => updateSettings({ themeMode: mode })}
-          />
-        </AnimatedCard>
-
-        {/* Data Management */}
-        <AnimatedCard delay={120} style={styles.card}>
-          <View style={styles.sectionLabelRow}>
-            <Ionicons name="folder-outline" size={18} color={theme.deepSage} />
-            <Text style={[styles.sectionTitle, { color: theme.text }]}>
-              Data &amp; Storage
-            </Text>
-          </View>
-
-          <Text style={[styles.settingDesc, { color: theme.textMuted }]}>
-            All tasks are stored locally on your device using AsyncStorage ({tasks.length} total tasks).
-          </Text>
-
-          <Pressable
-            onPress={handleClearCompleted}
+          <View
             style={[
-              styles.actionBtn,
-              {
-                backgroundColor: theme.isDark ? '#3A231F' : '#FBEAE5',
-              },
+              styles.segmentedControl,
+              { backgroundColor: theme.surfaceElevated, borderColor: theme.border },
             ]}>
-            <Ionicons name="trash-outline" size={17} color={theme.danger} />
-            <Text style={[styles.actionBtnText, { color: theme.danger }]}>
-              Clear Completed Tasks ({completedCount})
-            </Text>
-          </Pressable>
+            {THEME_OPTIONS.map((opt) => {
+              const isSelected = settings.themeMode === opt.value;
+              return (
+                <Pressable
+                  key={opt.value}
+                  onPress={() => updateSettings({ themeMode: opt.value })}
+                  style={[
+                    styles.segment,
+                    isSelected && {
+                      backgroundColor: theme.accentPink,
+                    },
+                  ]}>
+                  <Text
+                    style={[
+                      styles.segmentText,
+                      { color: isSelected ? '#FFFFFF' : theme.textMuted },
+                    ]}>
+                    {opt.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
         </AnimatedCard>
 
         <Text style={[styles.footerNote, { color: theme.textMuted }]}>
-          TaskFlow · Smart Task Scheduler v1.0.0
+          TaskFlow v1.0.0
         </Text>
       </ScrollView>
     </SafeAreaView>
@@ -215,34 +168,22 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    padding: Spacing.lg,
-    paddingBottom: 36,
+    paddingHorizontal: Spacing.md,
+    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.xl,
     gap: Spacing.md,
-  },
-  header: {
-    gap: 2,
-    marginBottom: 4,
   },
   title: {
     fontSize: 26,
-    fontWeight: '700',
-    letterSpacing: -0.5,
-  },
-  subtitle: {
-    fontSize: 13.5,
-    fontWeight: '500',
+    fontFamily: Fonts.displayBold,
+    letterSpacing: -0.3,
   },
   card: {
-    gap: Spacing.md,
-  },
-  sectionLabelRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+    gap: 12,
   },
   sectionTitle: {
-    fontSize: 16.5,
-    fontWeight: '700',
+    fontSize: 17,
+    fontFamily: Fonts.displaySemiBold,
   },
   settingRow: {
     flexDirection: 'row',
@@ -255,38 +196,51 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   settingTitle: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 14,
+    fontFamily: Fonts.sansSemiBold,
   },
   settingDesc: {
     fontSize: 13,
+    fontFamily: Fonts.sansRegular,
     lineHeight: 18,
   },
   divider: {
     height: 1,
   },
-  actionBtn: {
+  subtleLink: {
+    fontSize: 13,
+    fontFamily: Fonts.sansSemiBold,
+    marginTop: 2,
+  },
+  segmentedControl: {
     flexDirection: 'row',
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    padding: 3,
+    gap: 4,
+  },
+  segment: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
-    paddingVertical: 12,
-    borderRadius: Radius.md,
+    paddingVertical: 8,
+    borderRadius: Radius.sm,
   },
-  actionBtnText: {
-    fontSize: 14,
-    fontWeight: '700',
+  segmentText: {
+    fontSize: 13.5,
+    fontFamily: Fonts.sansSemiBold,
   },
   footerNote: {
     textAlign: 'center',
     fontSize: 12,
-    marginTop: 8,
+    fontFamily: Fonts.sansRegular,
+    marginTop: 4,
   },
   statusBanner: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    paddingHorizontal: Spacing.md,
+    paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: Radius.md,
     borderWidth: 1,
@@ -294,7 +248,6 @@ const styles = StyleSheet.create({
   statusBannerText: {
     flex: 1,
     fontSize: 13,
-    fontWeight: '600',
+    fontFamily: Fonts.sansMedium,
   },
 });
-

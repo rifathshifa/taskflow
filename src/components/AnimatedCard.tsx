@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleProp, StyleSheet, ViewStyle } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
-import { CardShadow, Radius, Spacing } from '@/constants/theme';
+import { Radius, Spacing } from '@/constants/theme';
 import { useTasks } from '@/context/TaskContext';
 
 interface AnimatedCardProps {
@@ -22,13 +22,12 @@ export function AnimatedCard({
 
   return (
     <Animated.View
-      entering={FadeInDown.duration(320).delay(delay)}
+      entering={FadeInDown.duration(260).delay(delay)}
       style={[
         styles.card,
-        CardShadow,
         {
-          backgroundColor: variant === 'sage' ? theme.softSage : theme.surface,
-          borderColor: variant === 'sage' ? 'transparent' : theme.border,
+          backgroundColor: variant === 'sage' ? theme.surfaceElevated : theme.surface,
+          borderColor: theme.border,
         },
         style,
       ]}>
@@ -40,8 +39,7 @@ export function AnimatedCard({
 const styles = StyleSheet.create({
   card: {
     borderRadius: Radius.lg,
-    padding: Spacing.lg,
+    padding: Spacing.md,
     borderWidth: 1,
   },
 });
-

@@ -16,7 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AnimatedCard } from '@/components/AnimatedCard';
 import { ChipOption, ChipSelector } from '@/components/ChipSelector';
 import { DateTimeField } from '@/components/DateTimeField';
-import { Radius, Spacing } from '@/constants/theme';
+import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTasks } from '@/context/TaskContext';
 import {
   CATEGORIES,
@@ -155,7 +155,7 @@ export default function TaskDetailScreen() {
           style={[styles.backBtn, { backgroundColor: theme.surface }]}>
           <Ionicons name="arrow-back" size={20} color={theme.text} />
         </Pressable>
-        <Text style={[styles.topBarTitle, { color: theme.text }]}>
+        <Text style={[styles.topBarTitle, { color: theme.accentPink }]}>
           {isEditing ? 'Edit Task' : 'Task Details'}
         </Text>
         <Pressable
@@ -164,9 +164,9 @@ export default function TaskDetailScreen() {
           <Ionicons
             name={isEditing ? 'close' : 'create-outline'}
             size={18}
-            color={theme.deepSage}
+            color={theme.accentPink}
           />
-          <Text style={[styles.editToggleText, { color: theme.deepSage }]}>
+          <Text style={[styles.editToggleText, { color: theme.accentPink }]}>
             {isEditing ? 'Cancel' : 'Edit'}
           </Text>
         </Pressable>
@@ -261,7 +261,7 @@ export default function TaskDetailScreen() {
               <Pressable
                 onPress={handleSaveEdit}
                 style={[styles.primaryBtn, { backgroundColor: theme.deepSage }]}>
-                <Ionicons name="save-outline" size={19} color="#F0F5EF" />
+                <Ionicons name="save-outline" size={19} color="#FFFFFF" />
                 <Text style={styles.primaryBtnText}>Save Changes</Text>
               </Pressable>
             </>
@@ -409,7 +409,7 @@ export default function TaskDetailScreen() {
                       : 'checkmark-circle-outline'
                   }
                   size={20}
-                  color="#F0F5EF"
+                  color="#FFFFFF"
                 />
                 <Text style={styles.primaryBtnText}>
                   {task.completed ? 'Mark as Pending' : 'Mark as Complete'}
@@ -456,8 +456,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   topBarTitle: {
-    fontSize: 17,
-    fontWeight: '700',
+    fontSize: 18,
+    fontFamily: Fonts.displaySemiBold,
   },
   editToggle: {
     flexDirection: 'row',
@@ -469,7 +469,7 @@ const styles = StyleSheet.create({
   },
   editToggleText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: Fonts.sansBold,
   },
   scrollContent: {
     padding: Spacing.lg,
@@ -494,15 +494,16 @@ const styles = StyleSheet.create({
   },
   statusText: {
     fontSize: 11.5,
-    fontWeight: '700',
+    fontFamily: Fonts.sansBold,
   },
   detailTitle: {
-    fontSize: 22,
-    fontWeight: '700',
-    letterSpacing: -0.4,
+    fontSize: 23,
+    fontFamily: Fonts.displayBold,
+    letterSpacing: -0.3,
   },
   detailDesc: {
     fontSize: 14.5,
+    fontFamily: Fonts.sansRegular,
     lineHeight: 21,
   },
   divider: {
@@ -518,7 +519,7 @@ const styles = StyleSheet.create({
   },
   infoText: {
     fontSize: 14.5,
-    fontWeight: '500',
+    fontFamily: Fonts.sansMedium,
   },
   rescheduleRow: {
     flexDirection: 'row',
@@ -535,7 +536,7 @@ const styles = StyleSheet.create({
   },
   rescheduleText: {
     fontSize: 13.5,
-    fontWeight: '700',
+    fontFamily: Fonts.sansBold,
   },
   primaryBtn: {
     flexDirection: 'row',
@@ -546,9 +547,9 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   primaryBtnText: {
-    color: '#F0F5EF',
-    fontSize: 15.5,
-    fontWeight: '700',
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontFamily: Fonts.sansBold,
   },
   deleteBtn: {
     flexDirection: 'row',
@@ -560,14 +561,14 @@ const styles = StyleSheet.create({
   },
   deleteBtnText: {
     fontSize: 15,
-    fontWeight: '700',
+    fontFamily: Fonts.sansBold,
   },
   fieldGroup: {
     gap: Spacing.sm,
   },
   label: {
     fontSize: 13.5,
-    fontWeight: '700',
+    fontFamily: Fonts.sansSemiBold,
   },
   input: {
     borderWidth: 1,
@@ -575,6 +576,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.md,
     paddingVertical: 12,
     fontSize: 15,
+    fontFamily: Fonts.sansRegular,
   },
   textArea: {
     minHeight: 84,
